@@ -1,0 +1,459 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0a0a0a;
+    color: #fff;
+    overflow: hidden;
+    height: 100vh;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Navigation Bar */
+.navbar {
+    background: #1a1a1a;
+    border-bottom: 1px solid #333;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.navbar-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.navbar-right {
+    display: flex;
+    gap: 2rem;
+}
+
+.navbar-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.navbar-label {
+    font-size: 0.75rem;
+    color: #888;
+}
+
+.navbar-value {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.cpu-mode {
+    transition: color 0.3s;
+}
+
+.cpu-mode.user {
+    color: #3b82f6;
+}
+
+.cpu-mode.kernel {
+    color: #ef4444;
+}
+
+.status {
+    color: #4ade80;
+    animation: pulse 2s infinite;
+}
+
+/* Main Content */
+.main-content {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: #1a1a1a;
+    border-right: 1px solid #333;
+    padding: 1.5rem;
+    overflow-y: auto;
+}
+
+.sidebar h2 {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.syscall-btn {
+    width: 100%;
+    background: #2a2a2a;
+    border: 1px solid #444;
+    color: #fff;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.syscall-btn:hover:not(:disabled) {
+    background: linear-gradient(to right, rgba(59, 130, 246, 0.2), rgba(34, 211, 238, 0.2));
+    border-color: #3b82f6;
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+    transform: scale(1.02);
+}
+
+.syscall-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.syscall-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(to right, #22d3ee, #3b82f6);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.syscall-btn:hover:not(:disabled)::after {
+    opacity: 1;
+}
+
+/* Visualization Area */
+.visualization {
+    flex: 1;
+    background: #0a0a0a;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.viz-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    height: calc(100% - 150px);
+}
+
+.space-container {
+    border: 2px solid;
+    border-radius: 12px;
+    padding: 1.5rem;
+    position: relative;
+    transition: all 0.3s;
+}
+
+.user-space {
+    background: rgba(29, 78, 216, 0.1);
+    border-color: #1e40af;
+}
+
+.user-space.active {
+    border-color: #3b82f6;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+}
+
+.kernel-space {
+    background: rgba(127, 29, 29, 0.1);
+    border-color: #7f1d1d;
+}
+
+.kernel-space.active {
+    border-color: #ef4444;
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.5);
+}
+
+.filesystem-space {
+    background: rgba(20, 83, 45, 0.1);
+    border-color: #166534;
+}
+
+.space-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.user-space .space-header {
+    color: #60a5fa;
+}
+
+.kernel-space .space-header {
+    color: #f87171;
+}
+
+.filesystem-space .space-header {
+    color: #4ade80;
+}
+
+.program-card {
+    background: rgba(30, 64, 175, 0.4);
+    border: 1px solid #3b82f6;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.program-card .status-indicator {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background: #4ade80;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+    margin-right: 0.5rem;
+}
+
+.kernel-component {
+    background: rgba(127, 29, 29, 0.3);
+    border: 1px solid #7f1d1d;
+    border-radius: 8px;
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+    font-family: monospace;
+    font-size: 0.9rem;
+    color: #fca5a5;
+    transition: all 0.3s;
+}
+
+.kernel-component.active {
+    background: rgba(239, 68, 68, 0.3);
+    border-color: #ef4444;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+}
+
+.file-item {
+    background: rgba(22, 101, 52, 0.4);
+    border: 1px solid #16a34a;
+    border-radius: 8px;
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+    font-family: monospace;
+    font-size: 0.9rem;
+    color: #86efac;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.file-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(22, 163, 74, 0.3);
+}
+
+/* Animated Packet */
+.packet {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: #22d3ee;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.75rem;
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.8);
+    animation: packet-glow 0.5s infinite alternate;
+    z-index: 10;
+    opacity: 0;
+    transition: all 1s ease-in-out;
+}
+
+.packet.active {
+    opacity: 1;
+}
+
+@keyframes packet-glow {
+    from {
+        box-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+    }
+    to {
+        box-shadow: 0 0 20px rgba(34, 211, 238, 1);
+    }
+}
+
+/* Process Visualization */
+.process-viz {
+    background: #1a1a1a;
+    border-top: 1px solid #333;
+    padding: 1rem 2rem;
+    height: 150px;
+}
+
+.process-viz h3 {
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+    color: #888;
+}
+
+.process-queue {
+    display: flex;
+    gap: 1rem;
+}
+
+.process-card {
+    border: 2px solid;
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    min-width: 100px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.process-card .process-id {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.process-card .process-state {
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+}
+
+.process-card.running {
+    background: #22c55e;
+    border-color: #16a34a;
+    animation: pulse 1s infinite;
+}
+
+.process-card.ready {
+    background: #3b82f6;
+    border-color: #2563eb;
+}
+
+.process-card.waiting {
+    background: #eab308;
+    border-color: #ca8a04;
+}
+
+.process-card.blocked {
+    background: #6b7280;
+    border-color: #4b5563;
+}
+
+/* Event Log */
+.event-log {
+    width: 350px;
+    background: #1a1a1a;
+    border-left: 1px solid #333;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.event-log h2 {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.log-container {
+    flex: 1;
+    overflow-y: auto;
+    font-family: monospace;
+    font-size: 0.85rem;
+}
+
+.log-entry {
+    background: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 6px;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    animation: slideIn 0.3s;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.log-timestamp {
+    color: #888;
+    font-size: 0.75rem;
+    margin-right: 0.5rem;
+}
+
+.log-message {
+    display: inline;
+}
+
+.log-entry.info .log-message {
+    color: #22d3ee;
+}
+
+.log-entry.success .log-message {
+    color: #4ade80;
+}
+
+.log-entry.warning .log-message {
+    color: #fbbf24;
+}
+
+.log-entry.kernel .log-message {
+    color: #f87171;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.7;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Scrollbar Styling */
+.log-container::-webkit-scrollbar,
+.sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.log-container::-webkit-scrollbar-track,
+.sidebar::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+.log-container::-webkit-scrollbar-thumb,
+.sidebar::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+
+.log-container::-webkit-scrollbar-thumb:hover,
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
